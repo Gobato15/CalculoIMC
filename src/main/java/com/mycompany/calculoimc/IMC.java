@@ -4,6 +4,9 @@
  */
 package com.mycompany.calculoimc;
 
+import Objetos.Calculadora;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author mauricio.rgobato
@@ -55,6 +58,11 @@ public class IMC extends javax.swing.JFrame {
         jLabel1.setText("           CALCULO IMC");
 
         jBCalcular.setText("CALCULAR");
+        jBCalcular.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBCalcularActionPerformed(evt);
+            }
+        });
 
         jLabel2.setText("DIGITE SEU PESO");
 
@@ -196,6 +204,18 @@ public class IMC extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jBCalcularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCalcularActionPerformed
+        Calculadora calculadora = new Calculadora(
+                Double.parseDouble(jTPeso.getText()),
+                Double.parseDouble(jTAltura.getText())
+                
+                Resultado r = new Resultado(imc);
+                r.setVisible(true);
+                r.setLocationRelativeTo(this);
+  );
+
+    }//GEN-LAST:event_jBCalcularActionPerformed
 
     /**
      * @param args the command line arguments
