@@ -13,7 +13,7 @@ public class Calculadora {
     private double peso;
     private double altura;
     private double imc;
-    private String situação;
+    private String situacao;
 
     public Calculadora(double peso, double altura) {
         setPeso(peso);
@@ -23,9 +23,25 @@ public class Calculadora {
 
     private void calculaIMC() {
         imc = this.peso / (this.altura * this.altura);
-        System.out.println("imc: " + imc);
+        defineSituacao();
     }
-
+    private void defineSituacao() {
+        if (imc < 17) {
+            situacao = ("Muito Abaixo do Peso");
+        } else if (imc > 17 && imc <= 18.49){
+            situacao = ("Abaixo do Peso");
+        }else if (imc > 18.49 && imc <= 24.99){
+            situacao = ("Peso Normal");
+        }else if (imc >= 25 && imc <= 29.99){
+            situacao = ("Acima do Peso");
+        }else if (imc >= 30 && imc <= 34.99){
+            situacao = ("Obesidade I");
+        }else if (imc >= 35 && imc <= 39.99){
+            situacao = ("Obesidade II");
+        }else if (imc > 40){
+            situacao = ("Obesidade III");
+        }
+}
     /**
      * @return the peso
      */
@@ -72,14 +88,14 @@ public class Calculadora {
      * @return the situação
      */
     public String getSituação() {
-        return situação;
+        return situacao;
     }
 
     /**
      * @param situação the situação to set
      */
     public void setSituação(String situação) {
-        this.situação = situação;
+        this.situacao = situação;
     }
 
 }
